@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEXICON — a word-guessing game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="headword">
+    <h1>LEXICON<span class="entry-number">n.</span></h1>
+    <p class="pronunciation">/ˈlek-sɪ-kɒn/ — a five-letter word, guessed in six tries</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab-btn is-active" data-tab="play" role="tab" aria-selected="true">Play</button>
+    <button class="tab-btn" data-tab="how-to" role="tab" aria-selected="false">How to Play</button>
+    <button class="tab-btn" data-tab="stats" role="tab" aria-selected="false">Stats</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- PLAY -->
+  <section id="play" class="panel is-active" role="tabpanel">
+    <div class="board-wrap">
+      <div id="board" class="board" aria-live="polite"></div>
+      <p id="message" class="message" role="status"></p>
+    </div>
+
+    <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section id="how-to" class="panel" role="tabpanel">
+    <article class="entry-card">
+      <p class="entry-label">Definition</p>
+      <p class="entry-body">
+        Guess the hidden five-letter word in six attempts. After each guess, every letter
+        is marked to show how close you are.
+      </p>
+
+      <p class="entry-label">Marks</p>
+      <ul class="marks-list">
+        <li>
+          <span class="demo-tile demo-correct">A</span>
+          <span class="mark-desc"><strong>Struck gold</strong> — the letter is correct, and in the right position.</span>
+        </li>
+        <li>
+          <span class="demo-tile demo-present">B</span>
+          <span class="mark-desc"><strong>Inked sage</strong> — the letter is in the word, wrong position.</span>
+        </li>
+        <li>
+          <span class="demo-tile demo-absent">C</span>
+          <span class="mark-desc"><strong>Left blank</strong> — the letter isn't in the word.</span>
+        </li>
+      </ul>
+
+      <p class="entry-label">Example</p>
+      <div class="example-row" aria-hidden="true">
+        <span class="demo-tile demo-correct">C</span>
+        <span class="demo-tile demo-absent">R</span>
+        <span class="demo-tile demo-present">A</span>
+        <span class="demo-tile demo-absent">N</span>
+        <span class="demo-tile demo-absent">E</span>
+      </div>
+      <p class="entry-body small">
+        C is correct and in place. A is in the word, but belongs elsewhere. R, N, and E don't appear at all.
+      </p>
+
+      <p class="entry-label">Notes</p>
+      <p class="entry-body small">
+        One word is set per visit. Type with your keyboard or tap the letters below the board.
+        Press Enter to submit a guess, Backspace to delete a letter.
+      </p>
+    </article>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="panel" role="tabpanel">
+    <article class="journal">
+      <p class="entry-label">Field Journal</p>
+      <div class="stat-grid">
+        <div class="stat-block">
+          <span class="stat-num" id="stat-played">0</span>
+          <span class="stat-cap">Played</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num" id="stat-winpct">0</span>
+          <span class="stat-cap">Win %</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num" id="stat-streak">0</span>
+          <span class="stat-cap">Streak</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num" id="stat-best">0</span>
+          <span class="stat-cap">Best Streak</span>
+        </div>
+      </div>
+
+      <p class="entry-label">Guess Distribution</p>
+      <div id="distribution" class="distribution"></div>
+
+      <p class="entry-note">Kept for this visit only — the ledger clears when you leave the page.</p>
+    </article>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
